@@ -1,6 +1,10 @@
 export const register = async (req, res) => {
   try {
     // TODO: crear usuario con password hasheada y profile embebido
+    const data = matchedData(req, { locations: ["body"], nested: true }); 
+    const hashedPassword = await hashPassword(data.password); 
+
+    console.log(data);
     return res.status(201).json({ msg: "Usuario registrado correctamente" });
   } catch (error) {
     console.log(error);

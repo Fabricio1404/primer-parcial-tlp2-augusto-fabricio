@@ -15,3 +15,15 @@ export const ProfileModel = sequelize.define("Profile", {
 // * 1:1 Profile ↔ User
 // * 'profile' (User) y 'user' (Profile)
 // ! FALTA COMPLETAR ACA
+ProfileModel.associate = (models) => {
+  ProfileModel.belongsTo(models.User, {
+    foreignKey: {
+      name: "userId",
+      allowNull: false,
+      unique: true,
+    },
+    as: "user",
+  });
+};
+
+

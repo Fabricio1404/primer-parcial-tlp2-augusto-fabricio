@@ -20,10 +20,45 @@ const UserSchema = new Schema(
     },
     deletedAt: { type: Date, default: null },
     // ! FALTA COMPLETAR ACA
+    profile: { type: Schema.Types.ObjectId, ref: "Profile" }
+
+
   },
   { timestamps: true }
 );
+const ProfileSchema = new Schema(
+  {
+    employeeNumber: { 
+      type: String, 
+      required: true, 
+      unique: true, 
+      trim: true },
+      firstName: 
+      { type: String, 
+        required: 
+        true, minlength: 2, 
+        maxlength: 50, trim: 
+        true },
+    lastName: { type: 
+      String, required: 
+      true, minlength: 2, 
+      maxlength: 50, 
+      trim: true },
+    phone: { type: String, 
+      default: "" },
+  },
+  { _id: false }
+);
 
 // ! FALTA COMPLETAR ACA
+UserSchema.virtual("assets", {
+  ref: "Asset",
+  localField: "_id",
+  foreignField: "user",
+});
+
+UserSchema.set("toObject", { virtuals: true });
+UserSchema.set("toJSON", { virtuals: true });
 
 export const UserModel = model("User", UserSchema);
+export const ProfileModel = model("Profile", ProfileSchema);
