@@ -1,3 +1,5 @@
+import { body } from "express-validator";
+
 export const registerValidation = [
   // TODO: completar las validaciones para el registro
   body("username")

@@ -2,8 +2,6 @@ export const register = async (req, res) => {
   try {
     // TODO: crear usuario con password hasheada y profile embebido
    let { username, email, password, profile } = req.body;
-
-    // Validación mínima (tu schema pide profile.first_name / profile.last_name)
     if (
       !username ||
       !email ||
