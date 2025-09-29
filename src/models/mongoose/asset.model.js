@@ -11,21 +11,42 @@ const AssetSchema = new Schema(
       minlength: 10,
       maxlength: 500,
     },
-    brand: { type: String, required: true, minlength: 2, maxlength: 100 },
-    model: { type: String, required: true, minlength: 2, maxlength: 100 },
+    brand: { 
+      type: String, 
+      required: true, 
+      minlength: 2, 
+      maxlength: 100 },
+    model: { 
+      type: String, 
+      required: true, 
+      minlength: 2, 
+      maxlength: 100 },
     status: {
       type: String,
       enum: ["good", "regular", "bad", "out_of_service"],
       default: "good",
     },
-    acquisitionDate: { type: Date, required: true },
+    acquisitionDate: { 
+      type: 
+      Date, 
+      required: 
+      true },
     acquisitionValue: { type: Number, required: true, min: 0 },
     // ! FALTA COMPLETAR ACA
-    category: { type: Schema.Types.ObjectId, ref: "Category", required: true },
-    user: { type: Schema.Types.ObjectId, ref: "User", required: true },
-    deletedAt: { type: Date, default: null },
-    
+    category: { 
+      type: Schema.
+      Types.ObjectId, 
+      ref: "Category", 
+      required: true },
+    user: { type: Schema.
+      Types.ObjectId, 
+      ref: "User", 
+      required: true },
+    deletedAt: { 
+      type: Date, 
+      default: null }, 
   },
+  
   { timestamps: true }
 );
 

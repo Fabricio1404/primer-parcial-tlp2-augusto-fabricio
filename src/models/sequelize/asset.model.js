@@ -22,3 +22,12 @@ export const AssetModel = sequelize.define("Asset", {
 // * 1:N User → Asset (responsible)
 // * 'assets' (User) y 'responsible' (Asset)
 // ! FALTA COMPLETAR ACA
+AssetModel.associate = (models) => {
+  AssetModel.belongsTo(models.User, {
+    foreignKey: {
+      name: "userId",
+      allowNull: false,
+    },
+    as: "responsible",
+  });
+};

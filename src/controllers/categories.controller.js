@@ -1,6 +1,7 @@
 export const createCategory = async (req, res) => {
   try {
     // TODO: crear category (solo admin)
+    
     return res.status(201).json({ msg: "Categoría creada correctamente" });
   } catch (error) {
     console.log(error);
